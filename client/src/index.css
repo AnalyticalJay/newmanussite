@@ -1,0 +1,589 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+}
+
+:root {
+  /* MediMagic Corporate Brand Colors - Playful & Professional */
+  --primary: #0F3D4C; /* Navy blue - authority, trust */
+  --primary-foreground: #FFFFFF;
+  --sidebar-primary: #2F6F73; /* Teal - calm, professional */
+  --sidebar-primary-foreground: #FFFFFF;
+  --chart-1: #8BC34A; /* Bright green - transformation, hope */
+  --chart-2: #0F3D4C;
+  --chart-3: #2F6F73;
+  --chart-4: #1A4D5C;
+  --chart-5: #0D2E38;
+  --radius: 1.25rem; /* 20px - playful, rounded corners */
+  --background: #F8FAFB; /* Very light background */
+  --foreground: #1A2A3A; /* Dark navy text */
+  --card: #FFFFFF; /* Clean white cards */
+  --card-foreground: #1A2A3A;
+  --popover: #FFFFFF;
+  --popover-foreground: #1A2A3A;
+  --secondary: #2F6F73; /* Teal */
+  --secondary-foreground: #FFFFFF;
+  --muted: #D4E5E9; /* Light teal for subtle elements */
+  --muted-foreground: #5A7A7F;
+  --accent: #8BC34A; /* Bright green - CTAs, emphasis */
+  --accent-foreground: #FFFFFF;
+  --destructive: #E74C3C;
+  --destructive-foreground: #FFFFFF;
+  --border: #E0E8EB; /* Soft border */
+  --input: #F5F9FA; /* Very light background */
+  --ring: #0F3D4C; /* Navy focus ring */
+  --sidebar: #FFFFFF;
+  --sidebar-foreground: #1A2A3A;
+  --sidebar-accent: #8BC34A;
+  --sidebar-accent-foreground: #FFFFFF;
+  --sidebar-border: #E0E8EB;
+  --sidebar-ring: #0F3D4C;
+  /* Additional brand colors */
+  --navy-dark: #0F3D4C;
+  --navy-light: #1A2A3A;
+  --teal-dark: #2F6F73;
+  --teal-light: #4A9B5C;
+  --green-bright: #8BC34A;
+}
+
+.dark {
+  --primary: var(--color-blue-700);
+  --primary-foreground: var(--color-blue-50);
+  --sidebar-primary: var(--color-blue-500);
+  --sidebar-primary-foreground: var(--color-blue-50);
+  --background: oklch(0.141 0.005 285.823);
+  --foreground: oklch(0.85 0.005 65);
+  --card: oklch(0.21 0.006 285.885);
+  --card-foreground: oklch(0.85 0.005 65);
+  --popover: oklch(0.21 0.006 285.885);
+  --popover-foreground: oklch(0.85 0.005 65);
+  --secondary: oklch(0.24 0.006 286.033);
+  --secondary-foreground: oklch(0.7 0.005 65);
+  --muted: oklch(0.274 0.006 286.033);
+  --muted-foreground: oklch(0.705 0.015 286.067);
+  --accent: oklch(0.274 0.006 286.033);
+  --accent-foreground:  oklch(0.92 0.005 65);
+  --destructive: oklch(0.704 0.191 22.216);
+  --destructive-foreground: oklch(0.985 0 0);
+  --border: oklch(1 0 0 / 10%);
+  --input: oklch(1 0 0 / 15%);
+  --ring: oklch(0.488 0.243 264.376);
+  --chart-1: var(--color-blue-300);
+  --chart-2: var(--color-blue-500);
+  --chart-3: var(--color-blue-600);
+  --chart-4: var(--color-blue-700);
+  --chart-5: var(--color-blue-800);
+  --sidebar: oklch(0.21 0.006 285.885);
+  --sidebar-foreground: oklch(0.85 0.005 65);
+  --sidebar-accent: oklch(0.274 0.006 286.033);
+  --sidebar-accent-foreground:  oklch(0.985 0 0);
+  --sidebar-border: oklch(1 0 0 / 10%);
+  --sidebar-ring: oklch(0.488 0.243 264.376);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground font-sans;
+    font-family: 'Inter', sans-serif;
+  }
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Poppins', sans-serif;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+  }
+  h1 {
+    @apply text-4xl md:text-5xl leading-tight;
+  }
+  h2 {
+    @apply text-3xl md:text-4xl leading-tight;
+  }
+  h3 {
+    @apply text-2xl md:text-3xl leading-snug;
+  }
+  .text-body {
+    @apply text-base leading-relaxed;
+    font-family: 'Inter', sans-serif;
+  }
+  button:not(:disabled),
+  [role="button"]:not([aria-disabled="true"]),
+  [type="button"]:not(:disabled),
+  [type="submit"]:not(:disabled),
+  [type="reset"]:not(:disabled),
+  a[href],
+  select:not(:disabled),
+  input[type="checkbox"]:not(:disabled),
+  input[type="radio"]:not(:disabled) {
+    @apply cursor-pointer;
+  }
+}
+
+@layer components {
+  /**
+   * Custom container utility that centers content and adds responsive padding.
+   *
+   * This overrides Tailwind's default container behavior to:
+   * - Auto-center content (mx-auto)
+   * - Add responsive horizontal padding
+   * - Set max-width for large screens
+   *
+   * Usage: <div className="container">...</div>
+   *
+   * For custom widths, use max-w-* utilities directly:
+   * <div className="max-w-6xl mx-auto px-4">...</div>
+   */
+  .container {
+    width: 100%;
+    margin-left: auto;
+    margin-right: auto;
+    padding-left: 1rem; /* 16px - mobile padding */
+    padding-right: 1rem;
+  }
+
+  .flex {
+    min-height: 0;
+    min-width: 0;
+  }
+
+  @media (min-width: 640px) {
+    .container {
+      padding-left: 1.5rem; /* 24px - tablet padding */
+      padding-right: 1.5rem;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .container {
+      padding-left: 2rem; /* 32px - desktop padding */
+      padding-right: 2rem;
+      max-width: 1280px; /* Standard content width */
+    }
+  }
+}
+
+/* MediMagic Custom Styling - Humanist Wellness Design */
+
+/* Gradient overlays for images */
+.gradient-overlay-dark {
+  background: linear-gradient(to right, rgba(15, 61, 76, 0.8), rgba(15, 61, 76, 0.4), transparent);
+}
+
+.gradient-overlay-bottom {
+  background: linear-gradient(to top, rgba(15, 61, 76, 0.6), transparent);
+}
+
+/* Soft shadows for depth */
+.soft-shadow {
+  box-shadow: 0 4px 12px rgba(15, 61, 76, 0.08);
+}
+
+.soft-shadow-md {
+  box-shadow: 0 6px 16px rgba(15, 61, 76, 0.1);
+}
+
+.soft-shadow-lg {
+  box-shadow: 0 8px 24px rgba(15, 61, 76, 0.12);
+}
+
+/* Enhanced shadows for headers and cards */
+.header-shadow {
+  box-shadow: 0 4px 16px rgba(15, 61, 76, 0.12), 0 2px 8px rgba(15, 61, 76, 0.08);
+}
+
+.card-shadow {
+  box-shadow: 0 6px 20px rgba(15, 61, 76, 0.15), 0 3px 10px rgba(15, 61, 76, 0.1);
+}
+
+.card-shadow-hover {
+  box-shadow: 0 12px 32px rgba(15, 61, 76, 0.2), 0 6px 16px rgba(15, 61, 76, 0.12);
+  transition: box-shadow 0.3s ease, transform 0.3s ease;
+}
+
+.card-shadow-hover:hover {
+  box-shadow: 0 16px 40px rgba(15, 61, 76, 0.25), 0 8px 20px rgba(15, 61, 76, 0.15);
+  transform: translateY(-4px);
+}
+
+.button-shadow {
+  box-shadow: 0 8px 20px rgba(139, 195, 74, 0.4), 0 4px 12px rgba(139, 195, 74, 0.25);
+}
+
+.button-shadow:hover {
+  box-shadow: 0 12px 28px rgba(139, 195, 74, 0.5), 0 6px 16px rgba(139, 195, 74, 0.35);
+  transform: translateY(-3px);
+}
+
+/* Hero section text styling */
+.hero-text {
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+}
+
+/* Smooth scroll behavior */
+html {
+  scroll-behavior: smooth;
+}
+
+/* MediMagic CTA Button Styles - Playful & Professional */
+.cta-button {
+  @apply px-6 py-3 rounded-full font-semibold text-white transition-all duration-300;
+  background-color: #8BC34A;
+  box-shadow: 0 8px 20px rgba(139, 195, 74, 0.4), 0 4px 12px rgba(139, 195, 74, 0.25);
+}
+
+.cta-button:hover {
+  background-color: #7ab041;
+  box-shadow: 0 12px 28px rgba(139, 195, 74, 0.5), 0 6px 16px rgba(139, 195, 74, 0.35);
+  transform: translateY(-3px);
+}
+
+.cta-button:active {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(139, 195, 74, 0.35), 0 2px 6px rgba(139, 195, 74, 0.2);
+}
+
+/* Primary CTA - Navy gradient */
+.cta-button-primary {
+  @apply px-6 py-3 rounded-full font-semibold text-white transition-all duration-300;
+  background: linear-gradient(135deg, #0F3D4C 0%, #2F6F73 100%);
+  box-shadow: 0 8px 20px rgba(15, 61, 76, 0.4), 0 4px 12px rgba(15, 61, 76, 0.25);
+}
+
+.cta-button-primary:hover {
+  background: linear-gradient(135deg, #0a2a36 0%, #245559 100%);
+  box-shadow: 0 12px 28px rgba(15, 61, 76, 0.5), 0 6px 16px rgba(15, 61, 76, 0.35);
+  transform: translateY(-3px);
+}
+
+.cta-button-primary:active {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(15, 61, 76, 0.35), 0 2px 6px rgba(15, 61, 76, 0.2);
+}
+
+/* Secondary CTA - Green */
+.cta-button-secondary {
+  @apply px-6 py-3 rounded-full font-semibold text-white transition-all duration-300;
+  background-color: #8BC34A;
+  box-shadow: 0 8px 20px rgba(139, 195, 74, 0.4), 0 4px 12px rgba(139, 195, 74, 0.25);
+}
+
+.cta-button-secondary:hover {
+  background-color: #7ab041;
+  box-shadow: 0 12px 28px rgba(139, 195, 74, 0.5), 0 6px 16px rgba(139, 195, 74, 0.35);
+  transform: translateY(-3px);
+}
+
+.cta-button-secondary:active {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(139, 195, 74, 0.35), 0 2px 6px rgba(139, 195, 74, 0.2);
+}
+
+/* Hero section gradient background */
+.hero-gradient {
+  background: linear-gradient(135deg, #0F3D4C 0%, #2F6F73 50%, #8BC34A 100%);
+}
+
+/* Slogan styling */
+.slogan {
+  @apply text-center font-bold text-lg md:text-xl;
+  color: #2F6F73;
+  letter-spacing: 0.5px;
+}
+
+.slogan-highlight {
+  color: #8BC34A;
+  font-weight: 900;
+}
+
+
+/* Decorative Background Patterns - MediMagic Design Enhancement */
+
+/* Subtle diagonal lines pattern for white sections */
+.bg-pattern-diagonal {
+  background-color: #FFFFFF;
+  background-image: 
+    repeating-linear-gradient(
+      45deg,
+      transparent,
+      transparent 35px,
+      rgba(47, 111, 115, 0.03) 35px,
+      rgba(47, 111, 115, 0.03) 70px
+    );
+}
+
+/* Geometric shapes pattern */
+.bg-pattern-shapes {
+  background-color: #FFFFFF;
+  background-image: 
+    radial-gradient(circle at 20% 50%, rgba(139, 195, 74, 0.05) 0%, transparent 50%),
+    radial-gradient(circle at 80% 80%, rgba(47, 111, 115, 0.04) 0%, transparent 50%),
+    radial-gradient(circle at 40% 20%, rgba(15, 61, 76, 0.03) 0%, transparent 50%);
+}
+
+/* Wave pattern for sections */
+.bg-pattern-waves {
+  background-color: #FFFFFF;
+  background-image: 
+    url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%232F6F73' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+}
+
+/* Dotted pattern */
+.bg-pattern-dots {
+  background-color: #FFFFFF;
+  background-image: 
+    radial-gradient(circle, rgba(47, 111, 115, 0.05) 1px, transparent 1px);
+  background-size: 20px 20px;
+}
+
+/* Subtle gradient with texture */
+.bg-pattern-gradient-subtle {
+  background: linear-gradient(135deg, #FFFFFF 0%, #F8FAFB 100%);
+  background-image: 
+    linear-gradient(135deg, #FFFFFF 0%, #F8FAFB 100%),
+    repeating-linear-gradient(
+      90deg,
+      transparent,
+      transparent 2px,
+      rgba(47, 111, 115, 0.02) 2px,
+      rgba(47, 111, 115, 0.02) 4px
+    );
+}
+
+/* Curved shapes pattern */
+.bg-pattern-curves {
+  background-color: #FFFFFF;
+  background-image: 
+    url("data:image/svg+xml,%3Csvg width='100' height='100' viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M0 0 Q 25 50 50 50 T 100 50' stroke='%232F6F73' stroke-width='0.5' fill='none' opacity='0.05'/%3E%3Cpath d='M0 50 Q 25 100 50 100 T 100 100' stroke='%238BC34A' stroke-width='0.5' fill='none' opacity='0.05'/%3E%3C/svg%3E");
+  background-size: 100px 100px;
+}
+
+/* Mesh gradient pattern */
+.bg-pattern-mesh {
+  background-color: #FFFFFF;
+  background-image: 
+    radial-gradient(at 20% 50%, rgba(139, 195, 74, 0.08) 0px, transparent 50px),
+    radial-gradient(at 80% 80%, rgba(47, 111, 115, 0.06) 0px, transparent 50px),
+    radial-gradient(at 40% 20%, rgba(15, 61, 76, 0.05) 0px, transparent 50px),
+    radial-gradient(at 90% 10%, rgba(139, 195, 74, 0.04) 0px, transparent 50px);
+}
+
+/* Light geometric lines */
+.bg-pattern-lines {
+  background-color: #FFFFFF;
+  background-image: 
+    linear-gradient(0deg, transparent 24%, rgba(47, 111, 115, 0.03) 25%, rgba(47, 111, 115, 0.03) 26%, transparent 27%, transparent 74%, rgba(47, 111, 115, 0.03) 75%, rgba(47, 111, 115, 0.03) 76%, transparent 77%, transparent),
+    linear-gradient(90deg, transparent 24%, rgba(47, 111, 115, 0.03) 25%, rgba(47, 111, 115, 0.03) 26%, transparent 27%, transparent 74%, rgba(47, 111, 115, 0.03) 75%, rgba(47, 111, 115, 0.03) 76%, transparent 77%, transparent);
+  background-size: 50px 50px;
+}
+
+/* Organic blob shapes */
+.bg-pattern-blobs {
+  background-color: #FFFFFF;
+  background-image: 
+    radial-gradient(ellipse at 30% 40%, rgba(139, 195, 74, 0.06) 0%, transparent 40%),
+    radial-gradient(ellipse at 70% 60%, rgba(47, 111, 115, 0.05) 0%, transparent 40%),
+    radial-gradient(ellipse at 50% 20%, rgba(15, 61, 76, 0.04) 0%, transparent 40%);
+}
+
+
+/* Scroll Animation Keyframes */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideInLeft {
+  from {
+    opacity: 0;
+    transform: translateX(-40px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes slideInRight {
+  from {
+    opacity: 0;
+    transform: translateX(40px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes scaleIn {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes parallaxFloat {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+/* Scroll Animation Utility Classes */
+.scroll-animate-fade-in {
+  animation: fadeInUp 0.8s ease-out forwards;
+  opacity: 0;
+}
+
+.scroll-animate-slide-left {
+  animation: slideInLeft 0.8s ease-out forwards;
+  opacity: 0;
+}
+
+.scroll-animate-slide-right {
+  animation: slideInRight 0.8s ease-out forwards;
+  opacity: 0;
+}
+
+.scroll-animate-scale {
+  animation: scaleIn 0.8s ease-out forwards;
+  opacity: 0;
+}
+
+.parallax-float {
+  animation: parallaxFloat 6s ease-in-out infinite;
+}
+
+/* Staggered animation delays */
+.animate-delay-100 {
+  animation-delay: 0.1s;
+}
+
+.animate-delay-200 {
+  animation-delay: 0.2s;
+}
+
+.animate-delay-300 {
+  animation-delay: 0.3s;
+}
+
+.animate-delay-400 {
+  animation-delay: 0.4s;
+}
+
+.animate-delay-500 {
+  animation-delay: 0.5s;
+}
+
+
+/* Animated Text Effects for Slogan */
+@keyframes textPulse {
+  0%, 100% {
+    opacity: 1;
+    text-shadow: 0 0 10px rgba(139, 195, 74, 0.5);
+  }
+  50% {
+    opacity: 0.8;
+    text-shadow: 0 0 20px rgba(139, 195, 74, 0.8), 0 0 30px rgba(47, 111, 115, 0.6);
+  }
+}
+
+@keyframes textGlow {
+  0%, 100% {
+    text-shadow: 0 0 5px rgba(139, 195, 74, 0.3);
+  }
+  50% {
+    text-shadow: 0 0 20px rgba(139, 195, 74, 0.8), 0 0 40px rgba(139, 195, 74, 0.5);
+  }
+}
+
+@keyframes textBounce {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-5px);
+  }
+}
+
+@keyframes textShine {
+  0% {
+    background-position: -1000px 0;
+  }
+  100% {
+    background-position: 1000px 0;
+  }
+}
+
+/* Animated Text Utility Classes */
+.animate-text-pulse {
+  animation: textPulse 2s ease-in-out infinite;
+}
+
+.animate-text-glow {
+  animation: textGlow 3s ease-in-out infinite;
+}
+
+.animate-text-bounce {
+  animation: textBounce 2s ease-in-out infinite;
+}
+
+.animate-text-shine {
+  background: linear-gradient(90deg, #8BC34A, #2F6F73, #8BC34A);
+  background-size: 1000px 100%;
+  animation: textShine 4s linear infinite;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
